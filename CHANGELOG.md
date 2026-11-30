@@ -4,6 +4,16 @@ All notable changes to antigravity-cli-fish-completions are documented here.
 
 ## [Unreleased]
 
+## [1.5.20] - 2026-11-30
+
+### Added
+- Added `conversations` top-level subcommand completions in `completions/agy.fish` (`list`, `clean`, `compact`) and registered `conversations` in `help` subcommand completions.
+- Added `conversations list` flags (`--limit`, `--sort` with `size`/`age`, `-h`/`--help`), `conversations clean` flags (`--dry-run`, `--keep-recent`, `--min-size`, `--older-than`, `-y`/`--yes`, `-h`/`--help`) with dynamic conversation ID positional completions (`__fish_agy_conversations`), and `conversations compact` flags (`--delete-backups`, `--dry-run`, `--undo`, `-y`/`--yes`, `-h`/`--help`) with dynamic conversation ID positional completions.
+- Expanded `scripts/verify-completions.fish` and `scripts/drift-check.fish` to cover `conversations` subcommands, flags, `--sort` values, flag isolation, positional conversation ID completions, and `antigravity` alias parity.
+
+### Changed
+- Bumped tracked CLI version in `agy-version` from 1.5.18 to 1.5.20.
+
 ## [1.5.18] - 2026-11-27
 
 ### Added
