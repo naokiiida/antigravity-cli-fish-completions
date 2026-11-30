@@ -162,7 +162,7 @@ end
 
 # --- Test 3: Subcommand trees ------------------------------------------------
 
-set -l subcmd_checks mcp plugin plugins remote-control
+set -l subcmd_checks conversations mcp plugin plugins remote-control
 
 for subcmd in $subcmd_checks
     echo "Drift check: $subcmd subcommands"
@@ -205,6 +205,9 @@ set -l flag_checks \
     agent \
     agents \
     changelog \
+    "conversations clean" \
+    "conversations compact" \
+    "conversations list" \
     install \
     "mcp add" \
     "mcp disable" \
@@ -409,7 +412,7 @@ for conv_alias in "agy --resume " "agy -r " "antigravity --resume " "antigravity
     end
 end
 
-for sub in "mcp " "plugin " "remote-control " "acp -" "install -" "mcp add -" "plugin list -" "plugin validate -"
+for sub in "conversations " "conversations clean -" "conversations compact -" "conversations list -" "mcp " "plugin " "remote-control " "acp -" "install -" "mcp add -" "plugin list -" "plugin validate -"
     set -l agy_sub_opts (__drift_completion_words "agy $sub" | sort -u)
     set -l antigravity_sub_opts (__drift_completion_words "antigravity $sub" | sort -u)
     if test "$agy_sub_opts" != "$antigravity_sub_opts"

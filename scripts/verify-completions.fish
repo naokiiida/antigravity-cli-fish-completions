@@ -44,7 +44,7 @@ if test (count $completions) -lt 5
 end
 
 set -l completion_tokens (string replace -r '\t.*' '' -- $completions)
-set -l required_subcommands acp agent changelog help install mcp mic-serve models plugin remote-control update
+set -l required_subcommands acp agent changelog conversations help install mcp mic-serve models plugin remote-control update
 for cmd in $required_subcommands
     if not contains -- $cmd $completion_tokens
         echo "FAIL: Missing subcommand: $cmd"
@@ -212,6 +212,14 @@ for subcmd in start status stop
     end
 end
 
+set -l conv_completions (complete -C "agy conversations " 2>/dev/null)
+for subcmd in list clean compact
+    if not string match -q "*$subcmd*" -- $conv_completions
+        echo "FAIL: Missing conversations subcommand: $subcmd"
+        exit 1
+    end
+end
+
 # Test 8: Check subcommand flag completions
 echo "  [8/$total_tests] Checking subcommand flag completions..."
 set -l acp_flags (complete -C "agy acp -" 2>/dev/null)
@@ -279,6 +287,46 @@ if not string match -rq '^-h\b' -- $rc_start_flags
     exit 1
 end
 
+set -l conv_list_flags (complete -C "agy conversations list -" 2>/dev/null)
+for flag in limit sort help
+    if not string match -q "*$flag*" -- $conv_list_flags
+        echo "FAIL: Missing conversations list flag: --$flag"
+        exit 1
+    end
+end
+if not string match -rq '^-h\b' -- $conv_list_flags
+    echo "FAIL: Missing conversations list short flag: -h"
+    exit 1
+end
+
+set -l conv_clean_flags (complete -C "agy conversations clean -" 2>/dev/null)
+for flag in dry-run keep-recent min-size older-than yes help
+    if not string match -q "*$flag*" -- $conv_clean_flags
+        echo "FAIL: Missing conversations clean flag: --$flag"
+        exit 1
+    end
+end
+for short_flag in y h
+    if not string match -rq "^-$short_flag\b" -- $conv_clean_flags
+        echo "FAIL: Missing conversations clean short flag: -$short_flag"
+        exit 1
+    end
+end
+
+set -l conv_compact_flags (complete -C "agy conversations compact -" 2>/dev/null)
+for flag in delete-backups dry-run undo yes help
+    if not string match -q "*$flag*" -- $conv_compact_flags
+        echo "FAIL: Missing conversations compact flag: --$flag"
+        exit 1
+    end
+end
+for short_flag in y h
+    if not string match -rq "^-$short_flag\b" -- $conv_compact_flags
+        echo "FAIL: Missing conversations compact short flag: -$short_flag"
+        exit 1
+    end
+end
+
 for simple_subcmd in agent agents changelog models update
     set -l simple_flags (complete -C "agy $simple_subcmd -" 2>/dev/null)
     if not string match -q "*help*" -- $simple_flags
@@ -341,6 +389,14 @@ for val in 30s 1m 5m 10m 1h
     end
 end
 
+set -l conv_sort_completions (complete -C "agy conversations list --sort " 2>/dev/null)
+for val in size age
+    if not string match -q "*$val*" -- $conv_sort_completions
+        echo "FAIL: Missing conversations list --sort value: $val"
+        exit 1
+    end
+end
+
 set -l input_fmt_completions (complete -C "agy --input-format " 2>/dev/null)
 for val in text stream-json
     if not string match -q "*$val*" -- $input_fmt_completions
@@ -377,7 +433,7 @@ end
 
 # Test 11: Top-level flags do not leak into subcommands (regression guard)
 echo "  [11/$total_tests] Checking subcommand flag isolation..."
-for sub in "remote-control start --" "install --" "mcp add --" "mic-serve --" "plugin list --" "plugin validate --"
+for sub in "conversations list --" "conversations clean --" "conversations compact --" "remote-control start --" "install --" "mcp add --" "mic-serve --" "plugin list --" "plugin validate --"
     set -l sub_flags (complete -C "agy $sub" 2>/dev/null | string replace -r '\t.*' '')
     for leaked in continue conversation effort mode model print remote-agent resume sandbox settings
         if contains -- "--$leaked" $sub_flags
@@ -422,7 +478,7 @@ else
 end
 
 set -l help_subcmd_comp (complete -C "agy help " 2>/dev/null)
-for subcmd in acp agent changelog install mcp mic-serve models plugin remote-control update
+for subcmd in acp agent changelog conversations install mcp mic-serve models plugin remote-control update
     if not string match -q "*$subcmd*" -- $help_subcmd_comp
         echo "FAIL: agy help failed to complete subcommand: $subcmd"
         exit 1
@@ -440,6 +496,14 @@ begin
         if not contains -- $mock_uuid $conv_comp
             rm -rf "$mock_home"
             echo "FAIL: agy $conv_flag failed to complete conversation UUID"
+            exit 1
+        end
+    end
+    for conv_subcmd in clean compact
+        set -l conv_comp (complete -C "agy conversations $conv_subcmd " 2>/dev/null | string replace -r '\t.*' '')
+        if not contains -- $mock_uuid $conv_comp
+            rm -rf "$mock_home"
+            echo "FAIL: agy conversations $conv_subcmd failed to complete conversation UUID"
             exit 1
         end
     end
@@ -505,7 +569,7 @@ if test (count $plugins_alias_subcmds) -lt 5; or test "$plugin_subcmds" != "$plu
     exit 1
 end
 
-for sub in "mcp " "plugin " "remote-control " "acp -" "install -" "mcp add -" "plugin validate -"
+for sub in "conversations " "conversations clean -" "conversations compact -" "conversations list -" "mcp " "plugin " "remote-control " "acp -" "install -" "mcp add -" "plugin validate -"
     set -l agy_sub (complete -C "agy $sub" 2>/dev/null | string replace -r '\t.*' '' | sort -u)
     set -l alias_sub (complete -C "antigravity $sub" 2>/dev/null | string replace -r '\t.*' '' | sort -u)
     if test (count $alias_sub) -lt 3; or test "$agy_sub" != "$alias_sub"
