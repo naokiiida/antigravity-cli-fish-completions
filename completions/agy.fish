@@ -345,6 +345,7 @@ end
 complete -c agy -n __fish_use_subcommand -xa acp -d "Start the Agent Client Protocol (ACP) stdio server"
 complete -c agy -n __fish_use_subcommand -xa agent -d "List available agents"
 complete -c agy -n __fish_use_subcommand -xa changelog -d "Show changelog and release notes"
+complete -c agy -n __fish_use_subcommand -xa conversations -d "Manage saved conversations (list, clean, compact)"
 complete -c agy -n __fish_use_subcommand -xa help -d "Show help for subcommands"
 complete -c agy -n __fish_use_subcommand -xa install -d "Configure environment paths and shell settings"
 complete -c agy -n __fish_use_subcommand -xa mcp -d "Manage MCP servers (add, remove, list, enable, disable)"
@@ -454,6 +455,37 @@ complete -c agy -n "__fish_seen_subcommand_from acp" -l sandbox -d "Run in a san
 complete -c agy -n "__fish_seen_subcommand_from acp" -l stdio -d "Use stdio JSON-RPC transport (default)"
 complete -c agy -n "__fish_seen_subcommand_from acp" -l use_stubby_auth -d "Use LOAS auth"
 complete -c agy -n "__fish_seen_subcommand_from acp" -l worker -d "Serve a single session for an ACP front process (internal)"
+
+# =============================================================================
+# conversations subcommand
+# =============================================================================
+
+complete -c agy -n "__fish_seen_subcommand_from conversations; and not __fish_seen_subcommand_from list clean compact" -xa list -d "List saved conversations and disk usage"
+complete -c agy -n "__fish_seen_subcommand_from conversations; and not __fish_seen_subcommand_from list clean compact" -xa clean -d "Delete old or specific saved conversations"
+complete -c agy -n "__fish_seen_subcommand_from conversations; and not __fish_seen_subcommand_from list clean compact" -xa compact -d "Shrink idle conversations, keeping the originals as backups"
+complete -c agy -n "__fish_seen_subcommand_from conversations" -s h -l help -d "Show help"
+
+# conversations list flags
+complete -c agy -n "__fish_seen_subcommand_from conversations; and __fish_seen_subcommand_from list" -l limit -d "Maximum conversations to show (0 for all)" -rx
+complete -c agy -n "__fish_seen_subcommand_from conversations; and __fish_seen_subcommand_from list" -l sort -d "Sort order: size or age" -rxa "size age"
+complete -c agy -n "__fish_seen_subcommand_from conversations; and __fish_seen_subcommand_from list" -s h -l help -d "Show help"
+
+# conversations clean flags
+complete -c agy -n "__fish_seen_subcommand_from conversations; and __fish_seen_subcommand_from clean" -l dry-run -d "Preview matched conversations without modifying disk"
+complete -c agy -n "__fish_seen_subcommand_from conversations; and __fish_seen_subcommand_from clean" -l keep-recent -d "Always keep the N most recently modified conversations" -rx
+complete -c agy -n "__fish_seen_subcommand_from conversations; and __fish_seen_subcommand_from clean" -l min-size -d "Match conversations at least this size (e.g. 50MB, 1GB)" -rx
+complete -c agy -n "__fish_seen_subcommand_from conversations; and __fish_seen_subcommand_from clean" -l older-than -d "Match conversations older than duration (e.g. 30d, 2w, 24h)" -rx
+complete -c agy -n "__fish_seen_subcommand_from conversations; and __fish_seen_subcommand_from clean" -s y -l yes -d "Skip confirmation prompt"
+complete -c agy -n "__fish_seen_subcommand_from conversations; and __fish_seen_subcommand_from clean" -s h -l help -d "Show help"
+complete -c agy -n "__fish_seen_subcommand_from conversations; and __fish_seen_subcommand_from clean" -xa "(__fish_agy_conversations)"
+
+# conversations compact flags
+complete -c agy -n "__fish_seen_subcommand_from conversations; and __fish_seen_subcommand_from compact" -l delete-backups -d "Delete pre-compact backups (all, or only the given IDs)"
+complete -c agy -n "__fish_seen_subcommand_from conversations; and __fish_seen_subcommand_from compact" -l dry-run -d "Preview matched conversations without modifying disk"
+complete -c agy -n "__fish_seen_subcommand_from conversations; and __fish_seen_subcommand_from compact" -l undo -d "Restore the given conversations from their pre-compact backups"
+complete -c agy -n "__fish_seen_subcommand_from conversations; and __fish_seen_subcommand_from compact" -s y -l yes -d "Skip confirmation prompt"
+complete -c agy -n "__fish_seen_subcommand_from conversations; and __fish_seen_subcommand_from compact" -s h -l help -d "Show help"
+complete -c agy -n "__fish_seen_subcommand_from conversations; and __fish_seen_subcommand_from compact" -xa "(__fish_agy_conversations)"
 
 # =============================================================================
 # install subcommand
@@ -568,7 +600,7 @@ complete -c agy -n "__fish_seen_subcommand_from remote-control; and __fish_seen_
 # help subcommand
 # =============================================================================
 
-complete -c agy -n "__fish_seen_subcommand_from help; and not __fish_seen_subcommand_from plugin plugins" -xa "acp agent changelog install mcp mic-serve models plugin remote-control update" -d Subcommand
+complete -c agy -n "__fish_seen_subcommand_from help; and not __fish_seen_subcommand_from plugin plugins" -xa "acp agent changelog conversations install mcp mic-serve models plugin remote-control update" -d Subcommand
 
 # =============================================================================
 # Simple subcommands (help only)
