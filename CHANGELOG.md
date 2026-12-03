@@ -4,6 +4,15 @@ All notable changes to antigravity-cli-fish-completions are documented here.
 
 ## [Unreleased]
 
+## [1.5.22] - 2026-12-03
+
+### Added
+- Added `usage` top-level subcommand completions in `completions/agy.fish` with `--json`, `--output-format` (`text`, `json`, `stream-json`), and `-h`/`--help` flags, and registered `usage` in `help` subcommand completions.
+- Expanded `scripts/verify-completions.fish` and `scripts/drift-check.fish` to cover `usage` subcommand registration, flags, `--output-format` values, flag isolation, `help` completion, and `antigravity` alias parity.
+
+### Changed
+- Bumped tracked CLI version in `agy-version` from 1.5.21 to 1.5.22.
+
 ## [1.5.21] - 2026-12-02
 
 ### Added
