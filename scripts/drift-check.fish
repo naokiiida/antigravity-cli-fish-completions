@@ -221,7 +221,8 @@ set -l flag_checks \
     "remote-control start" \
     "remote-control status" \
     "remote-control stop" \
-    update
+    update \
+    usage
 
 for subcmd in $flag_checks
     echo "Drift check: $subcmd flags"
@@ -412,7 +413,7 @@ for conv_alias in "agy --resume " "agy -r " "antigravity --resume " "antigravity
     end
 end
 
-for sub in "conversations " "conversations clean -" "conversations compact -" "conversations list -" "mcp " "plugin " "remote-control " "acp -" "install -" "mcp add -" "plugin list -" "plugin validate -"
+for sub in "conversations " "conversations clean -" "conversations compact -" "conversations list -" "mcp " "plugin " "remote-control " "acp -" "install -" "mcp add -" "plugin list -" "plugin validate -" "usage -"
     set -l agy_sub_opts (__drift_completion_words "agy $sub" | sort -u)
     set -l antigravity_sub_opts (__drift_completion_words "antigravity $sub" | sort -u)
     if test "$agy_sub_opts" != "$antigravity_sub_opts"
