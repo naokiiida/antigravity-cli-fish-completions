@@ -354,6 +354,7 @@ complete -c agy -n __fish_use_subcommand -xa models -d "List available models"
 complete -c agy -n __fish_use_subcommand -xa plugin -d "Manage plugins (install, uninstall, list, enable, disable)"
 complete -c agy -n __fish_use_subcommand -xa remote-control -d "Manage the remote-control background daemon (start, status, stop)"
 complete -c agy -n __fish_use_subcommand -xa update -d "Update CLI"
+complete -c agy -n __fish_use_subcommand -xa usage -d "Show account quota usage"
 
 # =============================================================================
 # Top-level flags
@@ -597,10 +598,18 @@ complete -c agy -n "__fish_seen_subcommand_from remote-control; and __fish_seen_
 complete -c agy -n "__fish_seen_subcommand_from remote-control; and __fish_seen_subcommand_from status stop" -s h -l help -d "Show help"
 
 # =============================================================================
+# usage subcommand
+# =============================================================================
+
+complete -c agy -n "__fish_seen_subcommand_from usage" -l json -d "Shorthand for --output-format json"
+complete -c agy -n "__fish_seen_subcommand_from usage" -l output-format -d "Output format" -rxa "text json stream-json"
+complete -c agy -n "__fish_seen_subcommand_from usage" -s h -l help -d "Show help"
+
+# =============================================================================
 # help subcommand
 # =============================================================================
 
-complete -c agy -n "__fish_seen_subcommand_from help; and not __fish_seen_subcommand_from plugin plugins" -xa "acp agent changelog conversations install mcp mic-serve models plugin remote-control update" -d Subcommand
+complete -c agy -n "__fish_seen_subcommand_from help; and not __fish_seen_subcommand_from plugin plugins" -xa "acp agent changelog conversations install mcp mic-serve models plugin remote-control update usage" -d Subcommand
 
 # =============================================================================
 # Simple subcommands (help only)
