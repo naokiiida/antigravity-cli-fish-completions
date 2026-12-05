@@ -4,6 +4,18 @@ All notable changes to antigravity-cli-fish-completions are documented here.
 
 ## [Unreleased]
 
+## [1.5.24] - 2026-12-05
+
+### Added
+- Added `--force` flag completion to `plugin import` / `plugins import` in `completions/agy.fish`.
+- Expanded `scripts/verify-completions.fish` and `scripts/drift-check.fish` to validate `plugin import --force` flag registration/isolation and guard against retired model IDs.
+
+### Changed
+- Bumped tracked CLI version in `agy-version` from 1.5.22 to 1.5.24.
+
+### Removed
+- Removed 7 retired model suggestions from `__fish_agy_known_models` in `completions/agy.fish` (`gemini-4-argon-{high,medium,low}`, `gemini-3.8-flash-{high,medium,low}`, `gpt-oss-120b-medium`) to match `agy models` in v1.5.24.
+
 ## [1.5.22] - 2026-12-03
 
 ### Added
