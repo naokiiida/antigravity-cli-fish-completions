@@ -389,9 +389,6 @@ function __fish_agy_known_models
         gemini-4-carbon-high "Gemini 4 Carbon (High)" \
         gemini-4-carbon-medium "Gemini 4 Carbon (Medium)" \
         gemini-4-carbon-low "Gemini 4 Carbon (Low)" \
-        gemini-4-argon-high "Gemini 4 Argon (High)" \
-        gemini-4-argon-medium "Gemini 4 Argon (Medium)" \
-        gemini-4-argon-low "Gemini 4 Argon (Low)" \
         gemini-4-hydrogen-xhigh "Gemini 4 Hydrogen (XHigh)" \
         gemini-4-hydrogen-high "Gemini 4 Hydrogen (High)" \
         gemini-4-hydrogen-medium "Gemini 4 Hydrogen (Medium)" \
@@ -399,16 +396,12 @@ function __fish_agy_known_models
         gemini-pro-orchestrator-neon "Orchestrator (Neon)" \
         gemini-pro-orchestrator "Orchestrator (Carbon)" \
         gemini-pro-orchestrator-argon "Orchestrator (Argon)" \
-        "gemini-3.8-flash-high" "Gemini 3.8 Flash (High)" \
-        "gemini-3.8-flash-medium" "Gemini 3.8 Flash (Medium)" \
-        "gemini-3.8-flash-low" "Gemini 3.8 Flash (Low)" \
         claude-opus-5-5-high "Claude Opus 5.5 (High)" \
         claude-opus-5-5-medium "Claude Opus 5.5 (Medium)" \
         claude-opus-5-5-low "Claude Opus 5.5 (Low)" \
         claude-sonnet-5-5-high "Claude Sonnet 5.5 (High)" \
         claude-sonnet-5-5-medium "Claude Sonnet 5.5 (Medium)" \
-        claude-sonnet-5-5-low "Claude Sonnet 5.5 (Low)" \
-        gpt-oss-120b-medium "GPT-OSS 120B (Medium)"
+        claude-sonnet-5-5-low "Claude Sonnet 5.5 (Low)"
 end
 complete -c agy -n __fish_use_subcommand -l model -d "Model for the current CLI session" -rxa "(__fish_agy_known_models)"
 
@@ -556,6 +549,7 @@ complete -c agy -n "__fish_seen_subcommand_from plugin plugins; and not __fish_s
 complete -c agy -n "__fish_seen_subcommand_from plugin plugins; and __fish_seen_subcommand_from list" -l json -d "List installed plugins as JSON"
 
 # plugin import
+complete -c agy -n "__fish_seen_subcommand_from plugin plugins; and __fish_seen_subcommand_from import" -l force -d "Overwrite already-imported plugin files"
 complete -c agy -n "__fish_seen_subcommand_from plugin plugins; and __fish_seen_subcommand_from import" -xa "gemini claude" -d "Import source"
 
 # plugin install
