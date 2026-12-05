@@ -285,6 +285,18 @@ for pcmd in plugin plugins
         end
     end
 
+    set -l import_flags (__drift_completion_words "agy $pcmd import -" | string match -rg '^(-.*)' | sort -u)
+    if not contains -- --force $import_flags
+        echo "  MISSING in completions: agy $pcmd import --force"
+        set plugin_iso_drift 1
+    end
+    for flag in $import_flags
+        if test "$flag" != --force
+            echo "  EXTRA/LEAKED in completions: agy $pcmd import $flag"
+            set plugin_iso_drift 1
+        end
+    end
+
     set -l install_flags (__drift_completion_words "agy $pcmd install -" | string match -rg '^(-.*)' | sort -u)
     for flag in $install_flags
         echo "  EXTRA/LEAKED in completions: agy $pcmd install $flag"

@@ -178,6 +178,12 @@ for cmd_prefix in "agy plugin" "agy plugins"
         end
     end
 
+    set -l import_flag_tokens (complete -C "$cmd_prefix import -" 2>/dev/null | string replace -r '\t.*' '')
+    if not contains -- --force $import_flag_tokens
+        echo "FAIL: Missing $cmd_prefix import flag: --force"
+        exit 1
+    end
+
     set -l import_completions (complete -C "$cmd_prefix import " 2>/dev/null)
     for source in gemini claude
         if not string match -q "*$source*" -- $import_completions
@@ -537,13 +543,10 @@ set -l model_flag_comp (complete -C "agy --model " 2>/dev/null | string replace 
 set -l alias_model_flag_comp (complete -C "antigravity --model " 2>/dev/null | string replace -r '\t.*' '')
 for model in gemini-4-neon-xhigh gemini-4-neon-high gemini-4-neon-medium gemini-4-neon-low \
     gemini-4-carbon-high gemini-4-carbon-medium gemini-4-carbon-low \
-    gemini-4-argon-high gemini-4-argon-medium gemini-4-argon-low \
     gemini-4-hydrogen-xhigh gemini-4-hydrogen-high gemini-4-hydrogen-medium gemini-4-hydrogen-low \
     gemini-pro-orchestrator-neon gemini-pro-orchestrator gemini-pro-orchestrator-argon \
-    gemini-3.8-flash-high gemini-3.8-flash-medium gemini-3.8-flash-low \
     claude-opus-5-5-high claude-opus-5-5-medium claude-opus-5-5-low \
-    claude-sonnet-5-5-high claude-sonnet-5-5-medium claude-sonnet-5-5-low \
-    gpt-oss-120b-medium
+    claude-sonnet-5-5-high claude-sonnet-5-5-medium claude-sonnet-5-5-low
     if not contains -- $model $known_models
         echo "FAIL: Missing known model option: $model"
         exit 1
@@ -553,7 +556,10 @@ for model in gemini-4-neon-xhigh gemini-4-neon-high gemini-4-neon-medium gemini-
         exit 1
     end
 end
-for retired_model in gemini-pro-orchestrator-g1-pro
+for retired_model in gemini-pro-orchestrator-g1-pro \
+    gemini-4-argon-high gemini-4-argon-medium gemini-4-argon-low \
+    gemini-3.8-flash-high gemini-3.8-flash-medium gemini-3.8-flash-low \
+    gpt-oss-120b-medium
     if contains -- $retired_model $known_models; or contains -- $retired_model $model_flag_comp
         echo "FAIL: Retired model still present in completions: $retired_model"
         exit 1
