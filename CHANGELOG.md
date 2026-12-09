@@ -4,6 +4,14 @@ All notable changes to antigravity-cli-fish-completions are documented here.
 
 ## [Unreleased]
 
+## [1.5.26] - 2026-12-09
+
+### Added
+- Verified compatibility with Google Antigravity CLI (`agy`) v1.5.26 (no new CLI flags, subcommands, or model options).
+
+### Changed
+- Bumped tracked CLI version in `agy-version` from 1.5.25 to 1.5.26.
+
 ## [1.5.25] - 2026-12-06
 
 ### Added
