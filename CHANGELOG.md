@@ -4,6 +4,15 @@ All notable changes to antigravity-cli-fish-completions are documented here.
 
 ## [Unreleased]
 
+## [1.5.28] - 2026-12-11
+
+### Added
+- Added `login` subcommand completion (`--no-browser`, `--status`, `-h`, `--help`) and `logout` subcommand completion (`-h`, `--help`) in `completions/agy.fish` and `help` subcommand list.
+- Added test coverage for `login` and `logout` subcommands, flags, and flag isolation in `scripts/verify-completions.fish` and `scripts/drift-check.fish`.
+
+### Changed
+- Bumped tracked CLI version in `agy-version` from 1.5.27 to 1.5.28.
+
 ## [1.5.27] - 2026-12-10
 
 ### Added
