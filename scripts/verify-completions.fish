@@ -44,7 +44,7 @@ if test (count $completions) -lt 5
 end
 
 set -l completion_tokens (string replace -r '\t.*' '' -- $completions)
-set -l required_subcommands acp agent changelog conversations help install mcp mic-serve models plugin remote-control update usage
+set -l required_subcommands acp agent changelog conversations help install login logout mcp mic-serve models plugin remote-control update usage
 for cmd in $required_subcommands
     if not contains -- $cmd $completion_tokens
         echo "FAIL: Missing subcommand: $cmd"
@@ -345,7 +345,19 @@ if not string match -rq '^-h\b' -- $usage_flags
     exit 1
 end
 
-for simple_subcmd in agent agents changelog models update
+set -l login_flags (complete -C "agy login -" 2>/dev/null)
+for flag in no-browser status help
+    if not string match -q "*$flag*" -- $login_flags
+        echo "FAIL: Missing login flag: --$flag"
+        exit 1
+    end
+end
+if not string match -rq '^-h\b' -- $login_flags
+    echo "FAIL: Missing login short flag: -h"
+    exit 1
+end
+
+for simple_subcmd in agent agents changelog logout models update
     set -l simple_flags (complete -C "agy $simple_subcmd -" 2>/dev/null)
     if not string match -q "*help*" -- $simple_flags
         echo "FAIL: Missing $simple_subcmd flag: --help"
@@ -459,7 +471,7 @@ end
 
 # Test 11: Top-level flags do not leak into subcommands (regression guard)
 echo "  [11/$total_tests] Checking subcommand flag isolation..."
-for sub in "conversations list --" "conversations clean --" "conversations compact --" "remote-control start --" "install --" "mcp add --" "mic-serve --" "plugin list --" "plugin validate --" "usage --"
+for sub in "conversations list --" "conversations clean --" "conversations compact --" "remote-control start --" "install --" "login --" "logout --" "mcp add --" "mic-serve --" "plugin list --" "plugin validate --" "usage --"
     set -l sub_flags (complete -C "agy $sub" 2>/dev/null | string replace -r '\t.*' '')
     for leaked in continue conversation effort mode model print remote-agent resume sandbox settings
         if contains -- "--$leaked" $sub_flags
