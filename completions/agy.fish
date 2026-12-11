@@ -348,6 +348,8 @@ complete -c agy -n __fish_use_subcommand -xa changelog -d "Show changelog and re
 complete -c agy -n __fish_use_subcommand -xa conversations -d "Manage saved conversations (list, clean, compact)"
 complete -c agy -n __fish_use_subcommand -xa help -d "Show help for subcommands"
 complete -c agy -n __fish_use_subcommand -xa install -d "Configure environment paths and shell settings"
+complete -c agy -n __fish_use_subcommand -xa login -d "Sign in to your account"
+complete -c agy -n __fish_use_subcommand -xa logout -d "Sign out and clear saved credentials"
 complete -c agy -n __fish_use_subcommand -xa mcp -d "Manage MCP servers (add, remove, list, enable, disable)"
 complete -c agy -n __fish_use_subcommand -xa mic-serve -d "Serve this machine's microphone to a CLI on another host"
 complete -c agy -n __fish_use_subcommand -xa models -d "List available models"
@@ -491,6 +493,14 @@ complete -c agy -n "__fish_seen_subcommand_from install; and not __fish_seen_sub
 complete -c agy -n "__fish_seen_subcommand_from install; and not __fish_seen_subcommand_from plugin plugins" -s h -l help -d "Show help"
 
 # =============================================================================
+# login subcommand
+# =============================================================================
+
+complete -c agy -n "__fish_seen_subcommand_from login" -l no-browser -d "Print the sign-in URL and paste the authorization code instead of opening a browser"
+complete -c agy -n "__fish_seen_subcommand_from login" -l status -d "Check current authentication status and exit (0 if signed in, 1 otherwise)"
+complete -c agy -n "__fish_seen_subcommand_from login" -s h -l help -d "Show help"
+
+# =============================================================================
 # mcp subcommand
 # =============================================================================
 
@@ -603,10 +613,10 @@ complete -c agy -n "__fish_seen_subcommand_from usage" -s h -l help -d "Show hel
 # help subcommand
 # =============================================================================
 
-complete -c agy -n "__fish_seen_subcommand_from help; and not __fish_seen_subcommand_from plugin plugins" -xa "acp agent changelog conversations install mcp mic-serve models plugin remote-control update usage" -d Subcommand
+complete -c agy -n "__fish_seen_subcommand_from help; and not __fish_seen_subcommand_from plugin plugins" -xa "acp agent changelog conversations install login logout mcp mic-serve models plugin remote-control update usage" -d Subcommand
 
 # =============================================================================
 # Simple subcommands (help only)
 # =============================================================================
 
-complete -c agy -n "__fish_seen_subcommand_from agent agents changelog models update" -s h -l help -d "Show help"
+complete -c agy -n "__fish_seen_subcommand_from agent agents changelog logout models update" -s h -l help -d "Show help"
