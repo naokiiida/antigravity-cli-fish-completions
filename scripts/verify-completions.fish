@@ -75,7 +75,7 @@ end
 echo "  [4/$total_tests] Checking flag completions..."
 set -l flag_completions (complete -C "agy -" 2>/dev/null)
 for flag in add-dir agent continue conversation dangerously-skip-permissions disable-slash-commands \
-    effort input-format json-schema log-file mode model new-project output-format print print-timeout \
+    effort hub hub-port input-format json-schema log-file mode model new-project output-format print print-timeout \
     project prompt prompt-interactive remote-agent remote-control resume sandbox settings
     if not string match -q "*$flag*" -- $flag_completions
         echo "FAIL: Missing flag: --$flag"
@@ -473,7 +473,7 @@ end
 echo "  [11/$total_tests] Checking subcommand flag isolation..."
 for sub in "conversations list --" "conversations clean --" "conversations compact --" "remote-control start --" "install --" "login --" "logout --" "mcp add --" "mic-serve --" "plugin list --" "plugin validate --" "usage --"
     set -l sub_flags (complete -C "agy $sub" 2>/dev/null | string replace -r '\t.*' '')
-    for leaked in continue conversation effort mode model print remote-agent resume sandbox settings
+    for leaked in continue conversation effort hub hub-port mode model print remote-agent resume sandbox settings
         if contains -- "--$leaked" $sub_flags
             echo "FAIL: Leaked top-level flag into 'agy $sub': --$leaked"
             exit 1

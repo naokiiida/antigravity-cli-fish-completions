@@ -366,6 +366,7 @@ complete -c agy -n __fish_use_subcommand -xa usage -d "Show account quota usage"
 complete -c agy -n __fish_use_subcommand -s c -l continue -d "Continue the most recent conversation"
 complete -c agy -n __fish_use_subcommand -l dangerously-skip-permissions -d "Auto-approve all tool permission requests without prompting"
 complete -c agy -n __fish_use_subcommand -l disable-slash-commands -d "Disable slash command and skill expansion in print mode"
+complete -c agy -n __fish_use_subcommand -l hub -d "Serve the Web UI on a local port instead of the terminal UI"
 complete -c agy -n __fish_use_subcommand -l new-project -d "Create a new project for this session"
 complete -c agy -n __fish_use_subcommand -s p -l print -d "Run a single prompt non-interactively and print the response"
 complete -c agy -n __fish_use_subcommand -l prompt -d "Alias for --print"
@@ -415,6 +416,7 @@ complete -c agy -n __fish_use_subcommand -l add-dir -d "Add a directory to the w
 
 # File and string value flags
 complete -c agy -n __fish_use_subcommand -s i -l prompt-interactive -d "Run an initial prompt interactively and continue the session" -rx
+complete -c agy -n __fish_use_subcommand -l hub-port -d "Port for the web UI in --hub mode; 0 uses 4400" -rx
 complete -c agy -n __fish_use_subcommand -l print-timeout -d "Optional time limit for print mode (e.g. 30s, 5m)" -rxa "30s 1m 5m 10m 1h"
 complete -c agy -n __fish_use_subcommand -l project -d "Project ID or project name for the current CLI session" -rx
 complete -c agy -n __fish_use_subcommand -l json-schema -d "Optional JSON schema string or path to schema file" -rF
