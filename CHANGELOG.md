@@ -4,6 +4,15 @@ All notable changes to antigravity-cli-fish-completions are documented here.
 
 ## [Unreleased]
 
+## [1.5.32] - 2026-12-17
+
+### Added
+- Added `--hub` and `--hub-port` top-level flags in `completions/agy.fish`.
+- Added test coverage for `--hub` and `--hub-port` flags and flag isolation in `scripts/verify-completions.fish`.
+
+### Changed
+- Bumped tracked CLI version in `agy-version` from 1.5.31 to 1.5.32.
+
 ## [1.5.31] - 2026-12-16
 
 ### Added
