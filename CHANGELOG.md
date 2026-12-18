@@ -4,6 +4,21 @@ All notable changes to antigravity-cli-fish-completions are documented here.
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-18
+
+### Added
+- Added `agentview` subcommand and its `--needs-you`, `--remote-agent`, and `-h`/`--help` flags.
+- Added `server` subcommand (`start`, `status`, `stop`, `restart`, `run`) and `server restart` flags (`--force`, `--wait`).
+- Added `remote-control pair` subcommand and its `--no-qr` and `-h`/`--help` flags.
+- Added `--server` and `--no-server` top-level flags.
+- Added `none` option to `--effort` top-level flag values.
+- Added `agentview` and `server` to `agy help` subcommand completions.
+- Added drift and verification test coverage for `agentview`, `server`, `remote-control pair`, `--server`, `--no-server`, and `--effort none` in `scripts/drift-check.fish` and `scripts/verify-completions.fish`.
+
+### Changed
+- Updated `remote-control` top-level description to match `agy --help`.
+- Bumped tracked CLI version in `agy-version` from 1.5.32 to 1.6.0.
+
 ## [1.5.32] - 2026-12-17
 
 ### Added
