@@ -344,6 +344,7 @@ end
 
 complete -c agy -n __fish_use_subcommand -xa acp -d "Start the Agent Client Protocol (ACP) stdio server"
 complete -c agy -n __fish_use_subcommand -xa agent -d "List available agents"
+complete -c agy -n __fish_use_subcommand -xa agentview -d "Open the CLI on the Agent View: every conversation, what waits on you"
 complete -c agy -n __fish_use_subcommand -xa changelog -d "Show changelog and release notes"
 complete -c agy -n __fish_use_subcommand -xa conversations -d "Manage saved conversations (list, clean, compact)"
 complete -c agy -n __fish_use_subcommand -xa help -d "Show help for subcommands"
@@ -354,7 +355,8 @@ complete -c agy -n __fish_use_subcommand -xa mcp -d "Manage MCP servers (add, re
 complete -c agy -n __fish_use_subcommand -xa mic-serve -d "Serve this machine's microphone to a CLI on another host"
 complete -c agy -n __fish_use_subcommand -xa models -d "List available models"
 complete -c agy -n __fish_use_subcommand -xa plugin -d "Manage plugins (install, uninstall, list, enable, disable)"
-complete -c agy -n __fish_use_subcommand -xa remote-control -d "Manage the remote-control background daemon (start, status, stop)"
+complete -c agy -n __fish_use_subcommand -xa remote-control -d "Connect this machine to web/mobile Remote Control (start, status, stop)"
+complete -c agy -n __fish_use_subcommand -xa server -d "Manage the shared local CLI server (start, status, stop, restart, run)"
 complete -c agy -n __fish_use_subcommand -xa update -d "Update CLI"
 complete -c agy -n __fish_use_subcommand -xa usage -d "Show account quota usage"
 
@@ -368,16 +370,18 @@ complete -c agy -n __fish_use_subcommand -l dangerously-skip-permissions -d "Aut
 complete -c agy -n __fish_use_subcommand -l disable-slash-commands -d "Disable slash command and skill expansion in print mode"
 complete -c agy -n __fish_use_subcommand -l hub -d "Serve the Web UI on a local port instead of the terminal UI"
 complete -c agy -n __fish_use_subcommand -l new-project -d "Create a new project for this session"
+complete -c agy -n __fish_use_subcommand -l no-server -d "Run with an embedded language server instead of attaching to or starting a shared server"
 complete -c agy -n __fish_use_subcommand -s p -l print -d "Run a single prompt non-interactively and print the response"
 complete -c agy -n __fish_use_subcommand -l prompt -d "Alias for --print"
 complete -c agy -n __fish_use_subcommand -l remote-agent -d "Run this session's conversations using remote agents"
 complete -c agy -n __fish_use_subcommand -l remote-control -d "Create a remote connection for the CLI session on start up"
 complete -c agy -n __fish_use_subcommand -l sandbox -d "Run in a sandbox with terminal restrictions enabled"
+complete -c agy -n __fish_use_subcommand -l server -d "Attach to a running shared CLI server (fail if none is running)"
 complete -c agy -n __fish_use_subcommand -l version -d "Output the version number"
 complete -c agy -n __fish_use_subcommand -s h -l help -d "Show help"
 
 # Enumerated value flags
-complete -c agy -n __fish_use_subcommand -l effort -d "Reasoning effort for the current CLI session" -rxa "low medium high xhigh max"
+complete -c agy -n __fish_use_subcommand -l effort -d "Reasoning effort for the current CLI session" -rxa "none low medium high xhigh max"
 complete -c agy -n __fish_use_subcommand -l mode -d "Set the agent execution mode for this session" -rxa "accept-edits auto plan"
 complete -c agy -n __fish_use_subcommand -l input-format -d "Input format for print mode" -rxa "text stream-json"
 complete -c agy -n __fish_use_subcommand -l output-format -d "Output format for print mode" -rxa "text json stream-json"
@@ -587,12 +591,21 @@ complete -c agy -n "__fish_seen_subcommand_from plugin plugins; and __fish_seen_
 complete -c agy -n "__fish_seen_subcommand_from plugin plugins; and __fish_seen_subcommand_from link" -a "(__fish_agy_plugin_link_arg2)" -d "Target directory"
 
 # =============================================================================
+# agentview subcommand
+# =============================================================================
+
+complete -c agy -n "__fish_seen_subcommand_from agentview" -l needs-you -d "Show only the conversations that wait on you"
+complete -c agy -n "__fish_seen_subcommand_from agentview" -l remote-agent -d "Run this session's conversations using remote agents"
+complete -c agy -n "__fish_seen_subcommand_from agentview" -s h -l help -d "Show help"
+
+# =============================================================================
 # remote-control subcommand
 # =============================================================================
 
-complete -c agy -n "__fish_seen_subcommand_from remote-control; and not __fish_seen_subcommand_from start status stop" -xa start -d "Register and start the remote-control daemon"
-complete -c agy -n "__fish_seen_subcommand_from remote-control; and not __fish_seen_subcommand_from start status stop" -xa status -d "Show the daemon's status"
-complete -c agy -n "__fish_seen_subcommand_from remote-control; and not __fish_seen_subcommand_from start status stop" -xa stop -d "Stop the daemon and unregister it"
+complete -c agy -n "__fish_seen_subcommand_from remote-control; and not __fish_seen_subcommand_from start status stop pair" -xa start -d "Register and start the remote-control daemon"
+complete -c agy -n "__fish_seen_subcommand_from remote-control; and not __fish_seen_subcommand_from start status stop pair" -xa status -d "Show the daemon's status"
+complete -c agy -n "__fish_seen_subcommand_from remote-control; and not __fish_seen_subcommand_from start status stop pair" -xa stop -d "Stop the daemon and unregister it"
+complete -c agy -n "__fish_seen_subcommand_from remote-control; and not __fish_seen_subcommand_from start status stop pair" -xa pair -d "Generate a one-time pairing code and link (Business)"
 complete -c agy -n "__fish_seen_subcommand_from remote-control" -s h -l help -d "Show help"
 
 # remote-control start flags
@@ -600,8 +613,27 @@ complete -c agy -n "__fish_seen_subcommand_from remote-control; and __fish_seen_
 complete -c agy -n "__fish_seen_subcommand_from remote-control; and __fish_seen_subcommand_from start" -l session -d "Register the daemon login-scoped (stops at logout) instead of starting at boot"
 complete -c agy -n "__fish_seen_subcommand_from remote-control; and __fish_seen_subcommand_from start" -s h -l help -d "Show help"
 
+# remote-control pair flags
+complete -c agy -n "__fish_seen_subcommand_from remote-control; and __fish_seen_subcommand_from pair" -l no-qr -d "Omit the QR code and print only the pairing code and link"
+complete -c agy -n "__fish_seen_subcommand_from remote-control; and __fish_seen_subcommand_from pair" -s h -l help -d "Show help"
+
 # remote-control status & stop flags
 complete -c agy -n "__fish_seen_subcommand_from remote-control; and __fish_seen_subcommand_from status stop" -s h -l help -d "Show help"
+
+# =============================================================================
+# server subcommand
+# =============================================================================
+
+complete -c agy -n "__fish_seen_subcommand_from server; and not __fish_seen_subcommand_from start status stop restart run" -xa start -d "Start the shared local CLI server in the background"
+complete -c agy -n "__fish_seen_subcommand_from server; and not __fish_seen_subcommand_from start status stop restart run" -xa status -d "Show the shared local CLI server's status"
+complete -c agy -n "__fish_seen_subcommand_from server; and not __fish_seen_subcommand_from start status stop restart run" -xa stop -d "Stop the running shared local CLI server"
+complete -c agy -n "__fish_seen_subcommand_from server; and not __fish_seen_subcommand_from start status stop restart run" -xa restart -d "Safely restart the shared local CLI server"
+complete -c agy -n "__fish_seen_subcommand_from server; and not __fish_seen_subcommand_from start status stop restart run" -xa run -d "Run the shared local CLI server in the foreground"
+complete -c agy -n "__fish_seen_subcommand_from server" -s h -l help -d "Show help"
+
+# server restart flags
+complete -c agy -n "__fish_seen_subcommand_from server; and __fish_seen_subcommand_from restart" -l force -d "Restart immediately without prompting even if conversations are active"
+complete -c agy -n "__fish_seen_subcommand_from server; and __fish_seen_subcommand_from restart" -l wait -d "Wait until all active conversations finish before restarting (no hard timeout)"
 
 # =============================================================================
 # usage subcommand
@@ -615,7 +647,7 @@ complete -c agy -n "__fish_seen_subcommand_from usage" -s h -l help -d "Show hel
 # help subcommand
 # =============================================================================
 
-complete -c agy -n "__fish_seen_subcommand_from help; and not __fish_seen_subcommand_from plugin plugins" -xa "acp agent changelog conversations install login logout mcp mic-serve models plugin remote-control update usage" -d Subcommand
+complete -c agy -n "__fish_seen_subcommand_from help; and not __fish_seen_subcommand_from plugin plugins" -xa "acp agent agentview changelog conversations install login logout mcp mic-serve models plugin remote-control server update usage" -d Subcommand
 
 # =============================================================================
 # Simple subcommands (help only)
