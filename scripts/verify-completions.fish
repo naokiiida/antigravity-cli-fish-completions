@@ -44,7 +44,7 @@ if test (count $completions) -lt 5
 end
 
 set -l completion_tokens (string replace -r '\t.*' '' -- $completions)
-set -l required_subcommands acp agent changelog conversations help install login logout mcp mic-serve models plugin remote-control update usage
+set -l required_subcommands acp agent agentview changelog conversations help install login logout mcp mic-serve models plugin remote-control server update usage
 for cmd in $required_subcommands
     if not contains -- $cmd $completion_tokens
         echo "FAIL: Missing subcommand: $cmd"
@@ -75,8 +75,8 @@ end
 echo "  [4/$total_tests] Checking flag completions..."
 set -l flag_completions (complete -C "agy -" 2>/dev/null)
 for flag in add-dir agent continue conversation dangerously-skip-permissions disable-slash-commands \
-    effort hub hub-port input-format json-schema log-file mode model new-project output-format print print-timeout \
-    project prompt prompt-interactive remote-agent remote-control resume sandbox settings
+    effort hub hub-port input-format json-schema log-file mode model new-project no-server output-format print print-timeout \
+    project prompt prompt-interactive remote-agent remote-control resume sandbox server settings
     if not string match -q "*$flag*" -- $flag_completions
         echo "FAIL: Missing flag: --$flag"
         exit 1
@@ -211,9 +211,17 @@ end
 # Test 7: Check remote-control subcommand completions
 echo "  [7/$total_tests] Checking remote-control subcommand completions..."
 set -l rc_completions (complete -C "agy remote-control " 2>/dev/null)
-for subcmd in start status stop
+for subcmd in start status stop pair
     if not string match -q "*$subcmd*" -- $rc_completions
         echo "FAIL: Missing remote-control subcommand: $subcmd"
+        exit 1
+    end
+end
+
+set -l server_completions (complete -C "agy server " 2>/dev/null)
+for subcmd in start status stop restart run
+    if not string match -q "*$subcmd*" -- $server_completions
+        echo "FAIL: Missing server subcommand: $subcmd"
         exit 1
     end
 end
@@ -393,10 +401,58 @@ for rc_subcmd in status stop
     end
 end
 
+set -l rc_pair_flags (complete -C "agy remote-control pair -" 2>/dev/null)
+for flag in no-qr help
+    if not string match -q "*$flag*" -- $rc_pair_flags
+        echo "FAIL: Missing remote-control pair flag: --$flag"
+        exit 1
+    end
+end
+if not string match -rq '^-h\b' -- $rc_pair_flags
+    echo "FAIL: Missing remote-control pair short flag: -h"
+    exit 1
+end
+
+set -l agentview_flags (complete -C "agy agentview -" 2>/dev/null)
+for flag in needs-you remote-agent help
+    if not string match -q "*$flag*" -- $agentview_flags
+        echo "FAIL: Missing agentview flag: --$flag"
+        exit 1
+    end
+end
+if not string match -rq '^-h\b' -- $agentview_flags
+    echo "FAIL: Missing agentview short flag: -h"
+    exit 1
+end
+
+set -l server_restart_flags (complete -C "agy server restart -" 2>/dev/null)
+for flag in force wait help
+    if not string match -q "*$flag*" -- $server_restart_flags
+        echo "FAIL: Missing server restart flag: --$flag"
+        exit 1
+    end
+end
+if not string match -rq '^-h\b' -- $server_restart_flags
+    echo "FAIL: Missing server restart short flag: -h"
+    exit 1
+end
+
+for srv_subcmd in start status stop run
+    set -l srv_sub_flags (complete -C "agy server $srv_subcmd -" 2>/dev/null)
+    if not string match -q "*help*" -- $srv_sub_flags
+        echo "FAIL: Missing server $srv_subcmd flag: --help"
+        exit 1
+    end
+    if not string match -rq '^-h\b' -- $srv_sub_flags
+        echo "FAIL: Missing server $srv_subcmd short flag: -h"
+        exit 1
+    end
+end
+
 # Test 9: Flag value completions (enumerated flags)
 echo "  [9/$total_tests] Checking flag value completions..."
 set -l effort_completions (complete -C "agy --effort " 2>/dev/null)
-for val in low medium high xhigh max
+for val in none low medium high xhigh max
     if not string match -q "*$val*" -- $effort_completions
         echo "FAIL: Missing effort value: $val"
         exit 1
@@ -471,9 +527,12 @@ end
 
 # Test 11: Top-level flags do not leak into subcommands (regression guard)
 echo "  [11/$total_tests] Checking subcommand flag isolation..."
-for sub in "conversations list --" "conversations clean --" "conversations compact --" "remote-control start --" "install --" "login --" "logout --" "mcp add --" "mic-serve --" "plugin list --" "plugin validate --" "usage --"
+for sub in "agentview --" "conversations list --" "conversations clean --" "conversations compact --" "remote-control pair --" "remote-control start --" "server start --" "server restart --" "install --" "login --" "logout --" "mcp add --" "mic-serve --" "plugin list --" "plugin validate --" "usage --"
     set -l sub_flags (complete -C "agy $sub" 2>/dev/null | string replace -r '\t.*' '')
-    for leaked in continue conversation effort hub hub-port mode model print remote-agent resume sandbox settings
+    for leaked in continue conversation effort hub hub-port mode model no-server print remote-agent resume sandbox server settings
+        if test "$sub" = "agentview --" -a "$leaked" = remote-agent
+            continue
+        end
         if contains -- "--$leaked" $sub_flags
             echo "FAIL: Leaked top-level flag into 'agy $sub': --$leaked"
             exit 1
@@ -516,7 +575,7 @@ else
 end
 
 set -l help_subcmd_comp (complete -C "agy help " 2>/dev/null)
-for subcmd in acp agent changelog conversations install mcp mic-serve models plugin remote-control update usage
+for subcmd in acp agent agentview changelog conversations install mcp mic-serve models plugin remote-control server update usage
     if not string match -q "*$subcmd*" -- $help_subcmd_comp
         echo "FAIL: agy help failed to complete subcommand: $subcmd"
         exit 1
@@ -607,7 +666,7 @@ if test (count $plugins_alias_subcmds) -lt 5; or test "$plugin_subcmds" != "$plu
     exit 1
 end
 
-for sub in "conversations " "conversations clean -" "conversations compact -" "conversations list -" "mcp " "plugin " "remote-control " "acp -" "install -" "mcp add -" "plugin validate -" "usage -"
+for sub in "agentview -" "conversations " "conversations clean -" "conversations compact -" "conversations list -" "mcp " "plugin " "remote-control " "remote-control pair -" "server " "server restart -" "acp -" "install -" "mcp add -" "plugin validate -" "usage -"
     set -l agy_sub (complete -C "agy $sub" 2>/dev/null | string replace -r '\t.*' '' | sort -u)
     set -l alias_sub (complete -C "antigravity $sub" 2>/dev/null | string replace -r '\t.*' '' | sort -u)
     if test (count $alias_sub) -lt 3; or test "$agy_sub" != "$alias_sub"

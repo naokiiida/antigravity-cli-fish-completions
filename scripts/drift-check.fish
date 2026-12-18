@@ -46,7 +46,7 @@ function __drift_parse_subcmds
     set -l in_commands 0
     set -l seen_descs
     while read -l line
-        if string match -q "*Available subcommands:*" -- $line; or string match -q "*Commands:*" -- $line
+        if string match -q "*Available subcommands:*" -- $line; or string match -q "*Commands:*" -- $line; or string match -q "*Subcommands:*" -- $line
             set in_commands 1
             continue
         end
@@ -162,7 +162,7 @@ end
 
 # --- Test 3: Subcommand trees ------------------------------------------------
 
-set -l subcmd_checks conversations mcp plugin plugins remote-control
+set -l subcmd_checks conversations mcp plugin plugins remote-control server
 
 for subcmd in $subcmd_checks
     echo "Drift check: $subcmd subcommands"
@@ -204,6 +204,7 @@ set -l flag_checks \
     acp \
     agent \
     agents \
+    agentview \
     changelog \
     "conversations clean" \
     "conversations compact" \
@@ -220,9 +221,15 @@ set -l flag_checks \
     models \
     "plugin validate" \
     "plugins validate" \
+    "remote-control pair" \
     "remote-control start" \
     "remote-control status" \
     "remote-control stop" \
+    "server restart" \
+    "server run" \
+    "server start" \
+    "server status" \
+    "server stop" \
     update \
     usage
 
