@@ -389,20 +389,23 @@ complete -c agy -n __fish_use_subcommand -l output-format -d "Output format for 
 # Model completion (known available models + descriptions)
 function __fish_agy_known_models
     printf '%s\t%s\n' \
-        gemini-4-neon-xhigh "Gemini 4 Neon (XHigh)" \
-        gemini-4-neon-high "Gemini 4 Neon (High)" \
-        gemini-4-neon-medium "Gemini 4 Neon (Medium)" \
-        gemini-4-neon-low "Gemini 4 Neon (Low)" \
-        gemini-4-carbon-high "Gemini 4 Carbon (High)" \
-        gemini-4-carbon-medium "Gemini 4 Carbon (Medium)" \
-        gemini-4-carbon-low "Gemini 4 Carbon (Low)" \
-        gemini-4-hydrogen-xhigh "Gemini 4 Hydrogen (XHigh)" \
-        gemini-4-hydrogen-high "Gemini 4 Hydrogen (High)" \
-        gemini-4-hydrogen-medium "Gemini 4 Hydrogen (Medium)" \
-        gemini-4-hydrogen-low "Gemini 4 Hydrogen (Low)" \
+        gemini-4-neon-xhigh "Gemini Neon (XHigh)" \
+        gemini-4-neon-high "Gemini Neon (High)" \
+        gemini-4-neon-medium "Gemini Neon (Medium)" \
+        gemini-4-neon-low "Gemini Neon (Low)" \
+        gemini-4-carbon-high "Gemini Carbon (High)" \
+        gemini-4-carbon-medium "Gemini Carbon (Medium)" \
+        gemini-4-carbon-low "Gemini Carbon (Low)" \
+        gemini-helium-xhigh "Gemini Helium (XHigh)" \
+        gemini-helium-high "Gemini Helium (High)" \
+        gemini-helium-medium "Gemini Helium (Medium)" \
+        gemini-helium-low "Gemini Helium (Low)" \
+        gemini-4-hydrogen-xhigh "Gemini Hydrogen (XHigh)" \
+        gemini-4-hydrogen-high "Gemini Hydrogen (High)" \
+        gemini-4-hydrogen-medium "Gemini Hydrogen (Medium)" \
+        gemini-4-hydrogen-low "Gemini Hydrogen (Low)" \
         gemini-pro-orchestrator-neon "Orchestrator (Neon)" \
         gemini-pro-orchestrator "Orchestrator (Carbon)" \
-        gemini-pro-orchestrator-argon "Orchestrator (Argon)" \
         claude-opus-5-5-high "Claude Opus 5.5 (High)" \
         claude-opus-5-5-medium "Claude Opus 5.5 (Medium)" \
         claude-opus-5-5-low "Claude Opus 5.5 (Low)" \
@@ -602,10 +605,11 @@ complete -c agy -n "__fish_seen_subcommand_from agentview" -s h -l help -d "Show
 # remote-control subcommand
 # =============================================================================
 
-complete -c agy -n "__fish_seen_subcommand_from remote-control; and not __fish_seen_subcommand_from start status stop pair" -xa start -d "Register and start the remote-control daemon"
-complete -c agy -n "__fish_seen_subcommand_from remote-control; and not __fish_seen_subcommand_from start status stop pair" -xa status -d "Show the daemon's status"
-complete -c agy -n "__fish_seen_subcommand_from remote-control; and not __fish_seen_subcommand_from start status stop pair" -xa stop -d "Stop the daemon and unregister it"
-complete -c agy -n "__fish_seen_subcommand_from remote-control; and not __fish_seen_subcommand_from start status stop pair" -xa pair -d "Generate a one-time pairing code and link (Business)"
+complete -c agy -n "__fish_seen_subcommand_from remote-control; and not __fish_seen_subcommand_from start status stop pair unpair" -xa start -d "Register and start the remote-control daemon"
+complete -c agy -n "__fish_seen_subcommand_from remote-control; and not __fish_seen_subcommand_from start status stop pair unpair" -xa status -d "Show the daemon's status"
+complete -c agy -n "__fish_seen_subcommand_from remote-control; and not __fish_seen_subcommand_from start status stop pair unpair" -xa stop -d "Stop the daemon and unregister it"
+complete -c agy -n "__fish_seen_subcommand_from remote-control; and not __fish_seen_subcommand_from start status stop pair unpair" -xa pair -d "Generate a one-time pairing code and link (Business)"
+complete -c agy -n "__fish_seen_subcommand_from remote-control; and not __fish_seen_subcommand_from start status stop pair unpair" -xa unpair -d "Unpair a connected device by its number in status (Business)"
 complete -c agy -n "__fish_seen_subcommand_from remote-control" -s h -l help -d "Show help"
 
 # remote-control start flags
@@ -617,8 +621,8 @@ complete -c agy -n "__fish_seen_subcommand_from remote-control; and __fish_seen_
 complete -c agy -n "__fish_seen_subcommand_from remote-control; and __fish_seen_subcommand_from pair" -l no-qr -d "Omit the QR code and print only the pairing code and link"
 complete -c agy -n "__fish_seen_subcommand_from remote-control; and __fish_seen_subcommand_from pair" -s h -l help -d "Show help"
 
-# remote-control status & stop flags
-complete -c agy -n "__fish_seen_subcommand_from remote-control; and __fish_seen_subcommand_from status stop" -s h -l help -d "Show help"
+# remote-control status, stop & unpair flags
+complete -c agy -n "__fish_seen_subcommand_from remote-control; and __fish_seen_subcommand_from status stop unpair" -s h -l help -d "Show help"
 
 # =============================================================================
 # server subcommand
