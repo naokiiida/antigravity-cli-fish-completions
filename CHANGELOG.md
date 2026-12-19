@@ -4,6 +4,20 @@ All notable changes to antigravity-cli-fish-completions are documented here.
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-19
+
+### Added
+- Added `remote-control unpair` subcommand and its `-h`/`--help` flags in `completions/agy.fish`.
+- Added `gemini-helium-xhigh`, `gemini-helium-high`, `gemini-helium-medium`, and `gemini-helium-low` (`Gemini Helium`) model options to `__fish_agy_known_models` in `completions/agy.fish`.
+- Updated test coverage in `scripts/verify-completions.fish` and `scripts/drift-check.fish` for `remote-control unpair`, `gemini-helium-*`, and retired `gemini-pro-orchestrator-argon`.
+
+### Changed
+- Updated `gemini-4-neon-*`, `gemini-4-carbon-*`, and `gemini-4-hydrogen-*` model descriptions in `__fish_agy_known_models` from `Gemini 4 ...` to `Gemini ...` to match `agy models` output.
+- Bumped tracked CLI version in `agy-version` from 1.6.0 to 1.6.1.
+
+### Removed
+- Removed retired `gemini-pro-orchestrator-argon` model option from `__fish_agy_known_models`.
+
 ## [1.6.0] - 2026-12-18
 
 ### Added
