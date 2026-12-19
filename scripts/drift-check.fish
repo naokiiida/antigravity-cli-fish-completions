@@ -225,6 +225,7 @@ set -l flag_checks \
     "remote-control start" \
     "remote-control status" \
     "remote-control stop" \
+    "remote-control unpair" \
     "server restart" \
     "server run" \
     "server start" \

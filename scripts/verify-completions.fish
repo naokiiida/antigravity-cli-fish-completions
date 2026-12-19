@@ -211,7 +211,7 @@ end
 # Test 7: Check remote-control subcommand completions
 echo "  [7/$total_tests] Checking remote-control subcommand completions..."
 set -l rc_completions (complete -C "agy remote-control " 2>/dev/null)
-for subcmd in start status stop pair
+for subcmd in start status stop pair unpair
     if not string match -q "*$subcmd*" -- $rc_completions
         echo "FAIL: Missing remote-control subcommand: $subcmd"
         exit 1
@@ -389,7 +389,7 @@ for mcp_subcmd in remove list enable disable
     end
 end
 
-for rc_subcmd in status stop
+for rc_subcmd in status stop unpair
     set -l rc_sub_flags (complete -C "agy remote-control $rc_subcmd -" 2>/dev/null)
     if not string match -q "*help*" -- $rc_sub_flags
         echo "FAIL: Missing remote-control $rc_subcmd flag: --help"
@@ -614,8 +614,9 @@ set -l model_flag_comp (complete -C "agy --model " 2>/dev/null | string replace 
 set -l alias_model_flag_comp (complete -C "antigravity --model " 2>/dev/null | string replace -r '\t.*' '')
 for model in gemini-4-neon-xhigh gemini-4-neon-high gemini-4-neon-medium gemini-4-neon-low \
     gemini-4-carbon-high gemini-4-carbon-medium gemini-4-carbon-low \
+    gemini-helium-xhigh gemini-helium-high gemini-helium-medium gemini-helium-low \
     gemini-4-hydrogen-xhigh gemini-4-hydrogen-high gemini-4-hydrogen-medium gemini-4-hydrogen-low \
-    gemini-pro-orchestrator-neon gemini-pro-orchestrator gemini-pro-orchestrator-argon \
+    gemini-pro-orchestrator-neon gemini-pro-orchestrator \
     claude-opus-5-5-high claude-opus-5-5-medium claude-opus-5-5-low \
     claude-sonnet-5-5-high claude-sonnet-5-5-medium claude-sonnet-5-5-low
     if not contains -- $model $known_models
@@ -628,6 +629,7 @@ for model in gemini-4-neon-xhigh gemini-4-neon-high gemini-4-neon-medium gemini-
     end
 end
 for retired_model in gemini-pro-orchestrator-g1-pro \
+    gemini-pro-orchestrator-argon \
     gemini-4-argon-high gemini-4-argon-medium gemini-4-argon-low \
     gemini-3.8-flash-high gemini-3.8-flash-medium gemini-3.8-flash-low \
     gpt-oss-120b-medium
