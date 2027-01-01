@@ -435,7 +435,7 @@ for conv_alias in "agy --resume " "agy -r " "antigravity --resume " "antigravity
     end
 end
 
-for sub in "conversations " "conversations clean -" "conversations compact -" "conversations list -" "mcp " "plugin " "remote-control " "acp -" "install -" "login -" "mcp add -" "plugin list -" "plugin validate -" "usage -"
+for sub in "conversations " "conversations clean -" "conversations clean --agent " "conversations compact -" "conversations list -" "mcp " "plugin " "remote-control " "acp -" "install -" "login -" "mcp add -" "plugin list -" "plugin validate -" "usage -"
     set -l agy_sub_opts (__drift_completion_words "agy $sub" | sort -u)
     set -l antigravity_sub_opts (__drift_completion_words "antigravity $sub" | sort -u)
     if test "$agy_sub_opts" != "$antigravity_sub_opts"

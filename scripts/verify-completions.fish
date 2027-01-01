@@ -314,7 +314,7 @@ if not string match -rq '^-h\b' -- $conv_list_flags
 end
 
 set -l conv_clean_flags (complete -C "agy conversations clean -" 2>/dev/null)
-for flag in dry-run keep-recent min-size older-than yes help
+for flag in agent dry-run hidden keep-recent min-size older-than yes help
     if not string match -q "*$flag*" -- $conv_clean_flags
         echo "FAIL: Missing conversations clean flag: --$flag"
         exit 1
@@ -324,6 +324,16 @@ for short_flag in y h
     if not string match -rq "^-$short_flag\b" -- $conv_clean_flags
         echo "FAIL: Missing conversations clean short flag: -$short_flag"
         exit 1
+    end
+end
+
+for other_conv_sub in list compact
+    set -l other_conv_flags (complete -C "agy conversations $other_conv_sub -" 2>/dev/null | string replace -r '\t.*' '')
+    for leaked in --agent --hidden
+        if contains -- $leaked $other_conv_flags
+            echo "FAIL: Leaked conversations clean flag into agy conversations $other_conv_sub: $leaked"
+            exit 1
+        end
     end
 end
 
@@ -585,8 +595,10 @@ end
 begin
     set -l mock_home (mktemp -d)
     mkdir -p "$mock_home/.gemini/antigravity-cli/conversations"
+    mkdir -p "$mock_home/.gemini/config/agents"
     set -l mock_uuid 12345678-1234-1234-1234-123456789abc
     touch "$mock_home/.gemini/antigravity-cli/conversations/$mock_uuid.db"
+    printf -- "---\ndescription: Mock agent\n---\n" >"$mock_home/.gemini/config/agents/mock-clean-agent.md"
     set -lx HOME "$mock_home"
     for conv_flag in --conversation --resume -r
         set -l conv_comp (complete -C "agy $conv_flag " 2>/dev/null | string replace -r '\t.*' '')
@@ -603,6 +615,17 @@ begin
             echo "FAIL: agy conversations $conv_subcmd failed to complete conversation UUID"
             exit 1
         end
+    end
+    set -l clean_agent_comp (complete -C "agy conversations clean --agent " 2>/dev/null | string replace -r '\t.*' '')
+    if not contains -- mock-clean-agent $clean_agent_comp
+        rm -rf "$mock_home"
+        echo "FAIL: agy conversations clean --agent failed to complete mock-clean-agent"
+        exit 1
+    end
+    if contains -- $mock_uuid $clean_agent_comp
+        rm -rf "$mock_home"
+        echo "FAIL: agy conversations clean --agent leaked conversation UUID"
+        exit 1
     end
     rm -rf "$mock_home"
 end
