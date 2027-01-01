@@ -4,6 +4,16 @@ All notable changes to antigravity-cli-fish-completions are documented here.
 
 ## [Unreleased]
 
+## [1.6.7] - 2027-01-01
+
+### Added
+- Added `--agent` (with dynamic `__fish_agy_agents` completion) and `--hidden` flags to `agy conversations clean` in `completions/agy.fish`.
+- Expanded test coverage in `scripts/verify-completions.fish` and `scripts/drift-check.fish` for `conversations clean --agent` and `--hidden` flags, isolation, mock agent completion, and `antigravity` alias parity.
+
+### Changed
+- Updated `agy conversations clean` `--keep-recent` and `--older-than` descriptions in `completions/agy.fish` to match `agy` v1.6.7 `--help` output.
+- Bumped tracked CLI version in `agy-version` from 1.6.6 to 1.6.7.
+
 ## [1.6.6] - 2026-12-31
 
 ### Added
