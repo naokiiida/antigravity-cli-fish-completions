@@ -476,10 +476,12 @@ complete -c agy -n "__fish_seen_subcommand_from conversations; and __fish_seen_s
 complete -c agy -n "__fish_seen_subcommand_from conversations; and __fish_seen_subcommand_from list" -s h -l help -d "Show help"
 
 # conversations clean flags
+complete -c agy -n "__fish_seen_subcommand_from conversations; and __fish_seen_subcommand_from clean" -l agent -d "Match root conversations (and their subagents) with the given agent name (comma-separated or repeatable; combine with --hidden to exclude visible custom-agent threads)" -rxa "(__fish_agy_agents)"
 complete -c agy -n "__fish_seen_subcommand_from conversations; and __fish_seen_subcommand_from clean" -l dry-run -d "Preview matched conversations without modifying disk"
-complete -c agy -n "__fish_seen_subcommand_from conversations; and __fish_seen_subcommand_from clean" -l keep-recent -d "Always keep the N most recently modified conversations" -rx
+complete -c agy -n "__fish_seen_subcommand_from conversations; and __fish_seen_subcommand_from clean" -l hidden -d "Match only root conversations hidden from the conversation list (and their subagents, e.g. workflow workers)"
+complete -c agy -n "__fish_seen_subcommand_from conversations; and __fish_seen_subcommand_from clean" -l keep-recent -d "Always keep the N most recently modified conversations (default 0)" -rx
 complete -c agy -n "__fish_seen_subcommand_from conversations; and __fish_seen_subcommand_from clean" -l min-size -d "Match conversations at least this size (e.g. 50MB, 1GB)" -rx
-complete -c agy -n "__fish_seen_subcommand_from conversations; and __fish_seen_subcommand_from clean" -l older-than -d "Match conversations older than duration (e.g. 30d, 2w, 24h)" -rx
+complete -c agy -n "__fish_seen_subcommand_from conversations; and __fish_seen_subcommand_from clean" -l older-than -d "Match conversations unmodified for at least duration (e.g. 30d, 2w, 24h; filter-based clean defaults to 10m)" -rx
 complete -c agy -n "__fish_seen_subcommand_from conversations; and __fish_seen_subcommand_from clean" -s y -l yes -d "Skip confirmation prompt"
 complete -c agy -n "__fish_seen_subcommand_from conversations; and __fish_seen_subcommand_from clean" -s h -l help -d "Show help"
 complete -c agy -n "__fish_seen_subcommand_from conversations; and __fish_seen_subcommand_from clean" -xa "(__fish_agy_conversations)"
